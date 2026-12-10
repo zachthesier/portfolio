@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Discover — Zach Thesier</title>
-  <link rel="stylesheet" href="../css/styles.css?v=64" />
+  <link rel="stylesheet" href="../css/styles.css?v=90" />
 </head>
 <body>
   <div class="page-content">
@@ -29,8 +29,12 @@
       </div>
       <p class="site-menu-about-eyebrow">Experience</p>
       <div class="site-menu-about-role">
+        <span>Tekmetric | Senior Product Designer</span>
+        <span>2026 - Current</span>
+      </div>
+      <div class="site-menu-about-role">
         <span>ReliaQuest | Senior Product Designer</span>
-        <span>2024 - Current</span>
+        <span>2024 - 2026</span>
       </div>
       <div class="site-menu-about-role">
         <span>Underbelly | Product Designer</span>
@@ -47,15 +51,26 @@
   </div>
 
   <div class="case-header">
-    <div class="case-header-text">
-      <p class="case-eyebrow">ReliaQuest</p>
-      <h1>Discover</h1>
-      <p>Designed a 0 &rarr; 1 Exposure and Inventory solution, bringing in $1.5M in revenue</p>
-      <ul class="case-tags">
-        <li>Designer</li>
-        <li>2024-2025</li>
-        <li>Cybersecurity</li>
-      </ul>
+    <div class="case-header-inner">
+      <p class="case-header-eyebrow">GreyMatter Discover</p>
+      <div class="case-header-content">
+        <h3>Designed a 0 &rarr; 1 Exposure and Inventory solution, bringing in $1.5M in revenue</h3>
+        <p class="case-header-description">Nearly 7 in 10 breaches start with an asset no one knew existed. GreyMatter identifies those breaches quickly, but it didn&rsquo;t do anything to prevent them. Discover gave GreyMatter customers visibility into their attack surface for the first time to help close that gap.</p>
+        <div class="case-header-metrics">
+          <div class="metric">
+            <p class="metric-value">$3.31M</p>
+            <p class="metric-label">Current ARR</p>
+          </div>
+          <div class="metric">
+            <p class="metric-value">41</p>
+            <p class="metric-label">Customers</p>
+          </div>
+          <div class="metric">
+            <p class="metric-value">190%</p>
+            <p class="metric-label">Release ARR Goal</p>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -64,34 +79,75 @@
   </div>
 
   <section class="text-block">
-    <p>Nearly 7 in 10 breaches start with an asset no one knew existed. GreyMatter identifies those breaches quickly, but it didn&rsquo;t do anything to prevent them. Discover gave GreyMatter customers visibility into their attack surface for the first time to help close that gap.</p>
-  </section>
-
-  <section class="metrics-section">
-    <div class="metrics-card">
-      <div class="metric">
-        <p class="metric-value display">$3.31M</p>
-        <p class="metric-label">Current ARR</p>
-      </div>
-      <div class="metric">
-        <p class="metric-value display">41</p>
-        <p class="metric-label">Customers</p>
-      </div>
-      <div class="metric">
-        <p class="metric-value display">190%</p>
-        <p class="metric-label">Release ARR Goal</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="text-block">
     <p class="text-block-eyebrow">The Problem</p>
     <h2>We connected to everything but couldn&rsquo;t tell the user what was connected</h2>
     <p>Before Discover, GreyMatter&rsquo;s asset inventory was a static table that customers populated themselves. Instead of us acting as their security expert, it required our customers to be experts. It was slow, delayed onboarding, and often outdated.</p>
   </section>
 
   <section class="image-block">
-    <img src="../images/projects/discover/asset-inventory-before.png" alt="Asset inventory table before Discover, with user feedback that the data was outdated and required manual spreadsheet work" />
+    <img src="../images/projects/discover/problem-asset-inventory-before.png" alt="Asset inventory table before Discover, with user feedback that the data was outdated and required manual spreadsheet work" />
+  </section>
+
+  <section class="text-block">
+    <h2>26 sessions across 17 customers</h2>
+    <p>I led all research sessions across the project lifecycle, working alongside my Product Manager Haley Nichols, who handled technical questions that arose during the calls. Sessions were uploaded to Dovetail to identify and highlight feedback, as well as create clip reels to share with stakeholders. Each phase of research revealed new findings, but the consistent thread was always the same: users needed to be able to trust what they were seeing.</p>
+  </section>
+
+  <section class="text-block">
+    <h2>Three phases over 18 months</h2>
+    <p>Discover shipped across three phases. Each one answered a harder version of the same question: what does a security team actually need to know?</p>
+    <p>Phase 1: What&rsquo;s connected, how, and is it working?<br />Phase 2: What assets, Identities, and software make up my Attack Surface?<br />Phase 3: What&rsquo;s exposed, where am I vulnerable, and how do I fix it?</p>
+  </section>
+
+  <section class="text-block">
+    <p class="text-block-eyebrow">Phase 1 &mdash; Sources</p>
+    <h2>Is my stuff actually working?</h2>
+    <p>The original sources page listed connected tools but didn&rsquo;t tell customers whether those tools were functioning.</p>
+    <p>&ldquo;As a customer, I want to see if my thing is working right now. They have no idea when it&rsquo;s not working &mdash; and then they get pissed and have no idea why.&rdquo;</p>
+    <p>Very quickly into discovery, I realized that the customer&rsquo;s end goal was to know their assets, not just if each of their sources were connected properly. However, that was additional scope coming later and not something feasible for phase one. To give customers something in the meantime, I added metrics above the table of sources showing total assets discovered and calling out which assets weren&rsquo;t logging. We couldn&rsquo;t show a full table of assets just yet, but this allowed customers to see how many assets we found and more importantly, which ones weren&rsquo;t logging.</p>
+  </section>
+
+  <section class="image-block-natural">
+    <img src="../images/projects/discover/phase-1-sources-metrics.webp" alt="The Phase 1 Asset Inventory sources page: technology status, total assets discovered and assets not logging shown above the sources table, with two detail views below and a customer quote about the old page feeling out of date" />
+  </section>
+
+  <section class="text-block">
+    <p class="text-block-eyebrow">Phase 2 &mdash; Assets &amp; Identities</p>
+    <h2>Thousands of assets. No way to find the ones that matter.</h2>
+    <p>Bringing asset data into GreyMatter for the first time created an immediate problem. The sheer amount of data we had meant we had to be very intentional about which columns to put in our assets table.</p>
+    <p>&ldquo;I just need to understand what assets have security tools, which ones don&rsquo;t, and which exist with absolutely nothing &mdash; that&rsquo;s the only gap I&rsquo;m trying to solve.&rdquo;</p>
+    <p>During validation calls, I noticed there were two top level questions users were asking about each asset: What is it and how did Discover find it? Further calls helped me define which data points would help answer each question - but there were a lot of columns. I decided to group each set into a table switcher, one set of columns to show what the asset was and one set to show where we found it, labeled Details and Visibility. After release, one of the most common bits of feedback I heard was that users didn&rsquo;t know where their assets were coming from. I realized that the Visibility view - the view that answered those questions - was largely undiscoverable. Around this time, I was also hearing requests for other columns and decided it was finally time to add something I&rsquo;d heard requested from day one of joining ReliaQuest - Custom Columns.</p>
+    <p>The custom columns conversation was happening at the same time as another important conversation around a granular way of searching assets. Working with my PM Haley, we prioritized a way to search assets with a more indepth query builder, but this had its own set of issues. For one, the filter/condition options were inconsistent between the two. There was also an engineering constraint disabled filtering on query searches.</p>
+    <p>In both of these scenarios, ultimately users couldn&rsquo;t find what they were looking for. This, combined with growing inconsistency across tables platform-wide, felt like the right moment to improve our filtering and table actions pattern for good. This meant a redesign of all of filtering, creating a filter menu that could switch between a Basic view with standard checkbox and radio buttons, and an Advanced view that converted all of the filter options into a condition builder. I also added in Custom Columns and a way to save those columns and filters with saved views. Finally, I added consistency around table grouping, export, and sorting so that all tables in GreyMatter were consistent in both layout and functionality.</p>
+  </section>
+
+  <section class="image-block-natural">
+    <img src="../images/projects/discover/phase-2-custom-columns.png" alt="Two versions of the Assets &amp; Identities inventory table. Version one, with a Details and Visibility switcher, proved hard to find. Version two added custom columns so users can select and save their own table view." />
+  </section>
+
+  <section class="text-block">
+    <p class="text-block-eyebrow">Phase 3 &mdash; Exposure Management</p>
+    <h2>Two users: one with GreyMatter, one without</h2>
+    <p>Once I started mapping the Exposure lifecycle, it became clear I was designing for 2 users: Discover users who needed to find and prioritize Exposures, and IT teams who weren&rsquo;t in GreyMatter but were the ones to mitigate the Exposures. More importantly, my designs needed to act as a fail safe if communication between the two users broke down.</p>
+    <p>&ldquo;The export is a good idea because we may need to share this with IT &mdash; it&rsquo;s our responsibility to be aware of it, but it&rsquo;s theirs to do.&rdquo; &mdash; Customer, Exposure Management research</p>
+    <p>For Discover users prioritizing exposures, I needed to solve the question, &ldquo;What needs my attention the most?&rdquo; The first step was being intentional about what qualified as a critical exposure. We utilized our risk engine that set severity based on Asset risk, Exposure risk, and if there was any threat intelligence that was related to the exposure. Once I knew what was critical, I surfaced that information throughout the overview dashboard, calling out Critical Exposure with Critical assets and active exploits. I also added an attack surface breakdown so users could see the makeup of their attack surface by asset type, tag, or public accessibility with exposure risk segmenting the bar graphs.</p>
+    <p>To help track exposure handoff and to make sure nothing fell through the cracks, I added progress tracking to the export user flow. Discover users can mark as In Progress on export, as well as assign non-GreyMatter users so they can track who they send the exposure info to. In case of communication breakdown, I added an Exposures In Progress card to the overview to show aging exposures. This in combination with exposures auto closing when mitigated, allowed Discover users to catch any un-mitigated or partially mitigated exposures they had sent.</p>
+    <p>Throughout the process of designing and user testing the overview page, I was very intentional about surfacing all the information users needed without making it too noisy. Playing around with a lot of layouts, I ended up with a structure of: how big is my attack surface, what exposures are in my environment, and what more granular information can I drill into? I used our primary and secondary card treatments, along with varying card size, to create hierarchy rather than a uniform grid, keeping every card at least partially above the fold so nothing was fully hidden.</p>
+  </section>
+
+  <section class="image-block-natural">
+    <img src="../images/projects/discover/phase-3-overview-and-exposure-detail.png" alt="The Phase 3 Discover overview dashboard showing all assets, exposure trends and critical exposures, with two views of the exposure detail panel: exporting with Mark as In Progress, and the full exposure record with tasks and description" />
+  </section>
+
+  <section class="text-block">
+    <p class="text-block-eyebrow">The Final Hour</p>
+    <h2>A last-minute architecture change that required falling back on user research</h2>
+    <p>Late in the project, with handoff documents ready and engineering about to start, leadership restructured the exposure management model, removing grouped exposures and adding individual tasks for each asset exposed. There were legitimate business reasons for the change - Exposure Management would now be built off of Case Management architecture - but research had shown users needed Asset information to drill into for their exposures, not task information. Because case tasks didn&rsquo;t have asset details, ours wouldn&rsquo;t either. I knew based on all our research calls that a table with asset details was necessary, so I retained it as a separate tab in the advanced view. I also added relevant detail information to the task pane so users could access it from both tables.</p>
+    <p>One recommendation I insisted on that wasn&rsquo;t built for MVP was that exposures should auto close when fully mitigated. After release we found the built model was causing confusion because 1) Discover users weren&rsquo;t the one mitigating exposures so they weren&rsquo;t tracking and closing them out manually, and 2) When an asset was mitigated it disappeared from the Asset table but the task was marked complete. Both of these resulted in a lot of open exposures with zero assets, which degraded the users trust. We quickly pivoted and added in the auto close functionality to cut down on manual work and confusion.</p>
+  </section>
+
+  <section class="image-block-full">
+    <img src="../images/projects/discover/final-hour-task-and-asset-tabs.png" alt="Two versions of the exposure detail view side by side: the exposure pane with its task table, and the task pane with separate Task Details and Asset Details tabs, an Associated Cases list and an activity log" />
   </section>
   </div>
 
@@ -105,6 +161,6 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
-  <script src="../js/main.js?v=67"></script>
+  <script src="../js/main.js?v=92"></script>
 </body>
 </html>

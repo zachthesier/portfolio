@@ -10,6 +10,7 @@
   --color-text-primary: #433F3C;
   --color-text-secondary: #918F8B;
   --color-base: #FDFBF7;
+  --color-base-secondary: #F2F0EC;
   --color-card: #F2F0EC;
   --color-card-stroke: #E8E6E3;
 
@@ -42,6 +43,7 @@
     --color-text-primary: #FDFBF7;
     --color-text-secondary: #918F8B;
     --color-base: #29241F;
+    --color-base-secondary: #342F2A;
     --color-card: #342F2A;
     --color-card-stroke: #433F3C;
   }
@@ -51,6 +53,7 @@
   --color-text-primary: #433F3C;
   --color-text-secondary: #918F8B;
   --color-base: #FDFBF7;
+  --color-base-secondary: #F2F0EC;
   --color-card: #F2F0EC;
   --color-card-stroke: #E8E6E3;
 }
@@ -59,6 +62,7 @@
   --color-text-primary: #FDFBF7;
   --color-text-secondary: #918F8B;
   --color-base: #29241F;
+  --color-base-secondary: #342F2A;
   --color-card: #342F2A;
   --color-card-stroke: #433F3C;
 }
@@ -581,83 +585,102 @@ body.menu-open .menu-icon-btn {
 
 .case-header {
   position: relative;
-  min-height: 100vh;
 }
 
-.case-header-text {
+.case-header-inner {
   position: fixed;
-  top: 50vh;
-  left: var(--space-xl);
-  right: var(--space-xl);
-  transform: translateY(-50%);
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: start;
+  column-gap: 16px;
+  padding: 0 var(--space-xl);
 }
 
-.case-eyebrow {
+.case-header-eyebrow {
+  grid-column: 1 / 4;
   font-family: var(--font-body);
   font-size: var(--text-body);
   color: var(--color-text-secondary);
   margin: 0;
 }
 
-.case-header-text h1 {
-  margin-top: 24px;
+.case-header-content {
+  grid-column: 4 / 8;
 }
 
-.case-header-text p {
-  margin-top: 16px;
-  margin-bottom: 0;
-  max-width: 640px;
+.case-header-content h3 {
+  margin: 0;
 }
 
-.case-tags {
+.case-header-description {
+  margin: 16px 0 0;
+  color: var(--color-text-secondary);
+}
+
+.case-header-metrics {
+  margin-top: 60px;
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  list-style: none;
-  padding: 0;
-  margin: var(--space-xs) 0 0;
+  gap: 80px;
 }
 
-.case-tags li {
-  border: 1px solid var(--color-card-stroke);
-  border-radius: 4px;
-  padding: 3px 8px;
-  font-size: var(--text-body-sm);
-  line-height: 18px;
-  font-weight: 300;
-  color: var(--color-text-primary);
+.case-header-metrics .metric-value {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--text-display);
+  margin: 0;
 }
 
 .case-hero-image-wrap {
   position: relative;
   z-index: 2;
-  margin-top: -15vh;
-  padding: 0 var(--space-xl);
+}
+
+/* Case-study entrance: any page with a .case-header starts blank until main.js
+   adds .case-entrance-done and starts the animation. */
+@media (prefers-reduced-motion: no-preference) {
+  body:has(.case-header):not(.case-entrance-done) .site-nav,
+  body:has(.case-header):not(.case-entrance-done) .case-header-eyebrow,
+  body:has(.case-header):not(.case-entrance-done) .case-header-content {
+    opacity: 0;
+  }
+
+  body:has(.case-header):not(.case-entrance-done) .case-hero-image-wrap {
+    transform: translateY(100vh);
+  }
 }
 
 .case-hero-image-wrap img {
   width: 100%;
   background: var(--color-base);
+  will-change: transform;
+}
+
+@media (max-width: 1024px) {
+  .case-header-inner {
+    position: static;
+    padding-top: var(--space-2xl);
+  }
 }
 
 @media (max-width: 600px) {
-  .case-header {
-    min-height: auto;
-    padding: var(--space-sm) var(--space-xs) var(--space-lg);
+  .case-header-inner {
+    grid-template-columns: 1fr;
+    row-gap: var(--space-xs);
+    padding: var(--space-lg) var(--space-xs) 0;
   }
 
-  .case-header-text {
-    position: static;
-    left: auto;
-    right: auto;
-    transform: none;
-    margin-top: var(--space-lg);
+  .case-header-eyebrow,
+  .case-header-content {
+    grid-column: 1 / -1;
   }
 
   .case-hero-image-wrap {
     margin-top: var(--space-lg);
-    padding: 0 var(--space-xs);
   }
 }
 
@@ -710,7 +733,7 @@ body.menu-open .menu-icon-btn {
 .metric {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 16px;
 }
 
 .metric-value {
@@ -719,7 +742,7 @@ body.menu-open .menu-icon-btn {
 
 .metric-label {
   margin: 0;
-  font-size: var(--text-body-sm);
+  font-size: var(--text-body);
   color: var(--color-text-secondary);
 }
 
@@ -759,6 +782,165 @@ body.menu-open .menu-icon-btn {
 @media (max-width: 600px) {
   .image-block {
     padding: 0 var(--space-xs);
+  }
+}
+
+/* Single image inside the page margins at its own proportions (no forced 16:9
+   crop) — for tall or square artwork. Reusable on any case study. */
+
+.image-block-natural {
+  padding: 0 var(--space-xl);
+}
+
+.image-block-natural img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Back-to-back natural images get the same 40px gap as the image pair. */
+.image-block-natural + .image-block-natural {
+  margin-top: var(--space-sm);
+}
+
+@media (max-width: 600px) {
+  .image-block-natural {
+    padding: 0 var(--space-xs);
+  }
+}
+
+.image-block-full-natural img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.image-block-full img {
+  width: 100%;
+  aspect-ratio: 1920 / 1080;
+  object-fit: cover;
+  display: block;
+}
+
+.image-block-split {
+  display: flex;
+  gap: 16px;
+  padding: 0 var(--space-xl);
+}
+
+.image-block-split img {
+  flex: 1 1 0;
+  min-width: 0;
+  aspect-ratio: 1920 / 1080;
+  object-fit: cover;
+  display: block;
+}
+
+/* Video block — a Vimeo background-mode embed (autoplay, muted, loop), edge to
+   edge. --video-ratio is width / height. */
+.video-block-frame {
+  position: relative;
+  aspect-ratio: var(--video-ratio, 16 / 9);
+}
+
+.video-block-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  /* Background-mode video has no controls, so let scroll gestures pass through
+     to the page. Over a cross-origin iframe, wheel events go to the iframe and
+     bypass Lenis, which makes the smooth scroll jitter. */
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .image-block-split {
+    flex-direction: column;
+    padding: 0 var(--space-xs);
+  }
+}
+
+/* Image pair — two side-by-side images inside the page margins with a 40px
+   gap. Images keep their own proportions (no forced crop), so it suits
+   portrait or mixed-ratio artwork. Reusable on any case study. */
+
+.image-block-pair {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: 0 var(--space-xl);
+}
+
+.image-block-pair img {
+  flex: 1 1 0;
+  min-width: 0;
+  height: auto;
+  display: block;
+}
+
+/* Staggered: the left image sits 100px lower than the right one */
+.image-block-pair img:first-child {
+  margin-top: 100px;
+}
+
+@media (max-width: 600px) {
+  .image-block-pair {
+    flex-direction: column;
+    padding: 0 var(--space-xs);
+  }
+
+  .image-block-pair img {
+    flex: none;
+    width: 100%;
+  }
+
+  .image-block-pair img:first-child {
+    margin-top: 0;
+  }
+}
+
+/* Quote block — full-bleed background shift, left-aligned quote with the
+   author stacked beneath it. Reusable on any case study. */
+
+.quote-block {
+  background: var(--color-base-secondary);
+  padding: var(--space-2xl) var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.quote-block-author {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.quote-block-name,
+.quote-block-title {
+  margin: 0;
+}
+
+.quote-block-title {
+  color: var(--color-text-secondary);
+}
+
+.quote-block-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-h2);
+  line-height: 1.05;
+  color: var(--color-text-primary);
+}
+
+@media (max-width: 600px) {
+  .quote-block {
+    gap: var(--space-xs);
+    padding: var(--space-lg) var(--space-xs);
   }
 }
 

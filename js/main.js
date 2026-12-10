@@ -125,36 +125,153 @@ if (pageContent && siteFooter) {
   window.addEventListener("resize", syncFooterSpacing);
 }
 
-const caseHeaderText = document.querySelector(".case-header-text");
+const caseHeader = document.querySelector(".case-header");
+const caseHeaderInner = document.querySelector(".case-header-inner");
 const heroImageWrap = document.querySelector(".case-hero-image-wrap");
 const heroImage = heroImageWrap?.querySelector("img");
 
-if (caseHeaderText && heroImageWrap) {
-  const WIPE_BUFFER = 150;
-  const ROTATE_FROM = -5;
+if (caseHeader && caseHeaderInner && heroImageWrap && heroImage) {
+  const ROTATE_FROM = -3;
   const ROTATE_TO = 2;
+  const SCALE_FROM = 1.1;
+  const HERO_SIDE_PADDING = 120; // matches --space-xl, the page's standard side padding
+  const HERO_TEXT_TOP_OFFSET = 200; // fixed distance from the top of the page, regardless of viewport height
+  const HERO_IMAGE_INITIAL_POKE = 120; // how much of the image peeks above the fold at rest
+  const WIPE_BUFFER = 150; // extra scroll past full coverage before the text is hidden
   const isDesktopHero = window.matchMedia("(min-width: 1025px)").matches;
+
+  // On desktop, the header text is pinned (position: fixed) at a fixed
+  // HERO_TEXT_TOP_OFFSET from the top of the viewport, and holds still while
+  // the image scrolls up and swipes over it. The image's resting position is
+  // independent of the text — it's pinned to HERO_IMAGE_INITIAL_POKE above
+  // the bottom of the viewport. Since a fixed element takes up no space in
+  // normal flow, .case-header's own height has to be set explicitly so the
+  // image (the next element after it) lands at that position.
+  const syncHeaderHeight = () => {
+    if (!isDesktopHero) {
+      caseHeader.style.minHeight = "";
+      caseHeaderInner.style.top = "";
+      return;
+    }
+
+    caseHeaderInner.style.top = `${HERO_TEXT_TOP_OFFSET}px`;
+    caseHeader.style.minHeight = `${window.innerHeight - HERO_IMAGE_INITIAL_POKE}px`;
+  };
+
+  syncHeaderHeight();
+  window.addEventListener("resize", syncHeaderHeight);
 
   const updateScrollEffects = () => {
     const imageRect = heroImageWrap.getBoundingClientRect();
-    const textBottom = caseHeaderText.getBoundingClientRect().bottom;
-    caseHeaderText.style.visibility = imageRect.bottom <= textBottom + WIPE_BUFFER ? "hidden" : "visible";
 
-    if (heroImage && isDesktopHero) {
+    if (isDesktopHero) {
       // Distance from the top of the document down to the image's bottom edge —
       // constant regardless of scroll position, so this doubles as the scrollY
       // value at which the bottom edge reaches the top of the viewport.
       const scrollYAtImageExit = imageRect.bottom + window.scrollY;
       const progress =
         scrollYAtImageExit > 0 ? Math.min(Math.max(window.scrollY / scrollYAtImageExit, 0), 1) : 1;
+
+      // Rotation runs across the full scroll range...
       const rotation = ROTATE_FROM + progress * (ROTATE_TO - ROTATE_FROM);
-      heroImage.style.transform = `rotate(${rotation}deg)`;
+
+      // ...and now so does the scale-down, reaching its final (padding-width)
+      // size only once the image has fully scrolled off the top of the page.
+      const scaleTo = (window.innerWidth - HERO_SIDE_PADDING * 2) / window.innerWidth;
+      const scale = SCALE_FROM + progress * (scaleTo - SCALE_FROM);
+
+      heroImage.style.transform = `rotate(${rotation}deg) scale(${scale})`;
+
+      // The text is pinned in place, so once the (opaque, higher z-index)
+      // image has scrolled up past it, hide it outright — otherwise the
+      // rotated image's non-rectangular silhouette can leave slivers of
+      // text peeking out around its corners as it passes over.
+      const innerTop = caseHeaderInner.getBoundingClientRect().top;
+      caseHeaderInner.style.visibility = imageRect.top <= innerTop - WIPE_BUFFER ? "hidden" : "visible";
     }
 
     requestAnimationFrame(updateScrollEffects);
   };
 
   requestAnimationFrame(updateScrollEffects);
+
+  // Entrance: starts from a blank page (the CSS hides the pieces until
+  // case-entrance-done is set). Same fade as the home page heading, with the right-hand
+  // text a beat behind the left, then the hero image rising up from below the
+  // fold. The image animates on its wrapper because the img's own transform is
+  // driven by the scroll effects above.
+  const ENTRANCE_DURATION = 900; // matches the home page's ENTRANCE_DISSOLVE_DURATION
+  const ENTRANCE_EASING = "ease-out";
+  const ENTRANCE_START_DELAY = 1000; // blank-page pause before anything appears
+  const RIGHT_TEXT_DELAY = ENTRANCE_START_DELAY + 150;
+  const HERO_IMAGE_DELAY = ENTRANCE_START_DELAY + 300;
+  const skipEntrance =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.scrollY > 0;
+
+  if (!skipEntrance) {
+    const fadeIn = (el, delay) =>
+      el?.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: ENTRANCE_DURATION,
+        easing: ENTRANCE_EASING,
+        delay,
+        fill: "backwards",
+      });
+
+    fadeIn(document.querySelector(".site-nav"), ENTRANCE_START_DELAY);
+    fadeIn(caseHeaderInner.querySelector(".case-header-eyebrow"), ENTRANCE_START_DELAY);
+    fadeIn(caseHeaderInner.querySelector(".case-header-content"), RIGHT_TEXT_DELAY);
+    heroImageWrap.animate(
+      [{ transform: "translateY(100vh)" }, { transform: "translateY(0)" }],
+      { duration: ENTRANCE_DURATION, easing: ENTRANCE_EASING, delay: HERO_IMAGE_DELAY, fill: "backwards" }
+    );
+  }
+
+  document.body.classList.add("case-entrance-done");
+}
+
+// Image pair parallax: the left image starts 100px lower than the right (see
+// .image-block-pair in the CSS). As the section scrolls through the viewport the
+// left image drifts up and the right drifts down by PAIR_PARALLAX each, so the
+// 100px offset has flipped by the time the section has scrolled off the top.
+const imagePairs = document.querySelectorAll(".image-block-pair");
+
+if (imagePairs.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const PAIR_PARALLAX = 100;
+  const sideBySide = window.matchMedia("(min-width: 601px)"); // below this the pair stacks
+
+  const pairs = [...imagePairs].map((section) => {
+    const [left, right] = section.querySelectorAll("img");
+    if (left) left.style.willChange = "transform";
+    if (right) right.style.willChange = "transform";
+    return { section, left, right };
+  });
+
+  const updateImagePairs = () => {
+    const vh = window.innerHeight;
+
+    pairs.forEach(({ section, left, right }) => {
+      if (!left || !right) return;
+
+      if (!sideBySide.matches) {
+        left.style.transform = "";
+        right.style.transform = "";
+        return;
+      }
+
+      // 0 as the section's top edge enters the bottom of the viewport,
+      // 1 as its bottom edge leaves the top.
+      const rect = section.getBoundingClientRect();
+      const progress = Math.min(Math.max((vh - rect.top) / (vh + rect.height), 0), 1);
+      const shift = progress * PAIR_PARALLAX;
+
+      left.style.transform = `translate3d(0, ${-shift}px, 0)`;
+      right.style.transform = `translate3d(0, ${shift}px, 0)`;
+    });
+
+    requestAnimationFrame(updateImagePairs);
+  };
+
+  requestAnimationFrame(updateImagePairs);
 }
 
 const arcContainer = document.querySelector(".home-projects-arc");
@@ -203,13 +320,13 @@ const PROJECTS = [
   {
     title: "Vivint",
     image: "images/projects/covers/vivint.png",
-    href: null,
+    href: "projects/vivint.html",
     tagline: "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
   },
   {
     title: "Seed",
     image: "images/projects/covers/seed.png",
-    href: null,
+    href: "projects/seed.html",
     tagline: "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
   },
   {
@@ -221,8 +338,8 @@ const PROJECTS = [
   {
     title: "Square",
     image: "images/projects/covers/square.png",
-    href: null,
-    tagline: "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+    href: "projects/square.html",
+    tagline: "Designed a Reserves dashboard that shows sellers when they’ll get their money",
   },
 ];
 
