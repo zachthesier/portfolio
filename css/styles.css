@@ -659,6 +659,17 @@ body.menu-open .menu-icon-btn {
   }
 }
 
+/* The same for About and Photos, released by .page-entrance-done. */
+@media (prefers-reduced-motion: no-preference) {
+  body:has(.about-hero, .photos-hero):not(.page-entrance-done) .site-nav,
+  body:has(.about-hero, .photos-hero):not(.page-entrance-done) .about-hero-text,
+  body:has(.about-hero, .photos-hero):not(.page-entrance-done) .photos-hero-text,
+  body:has(.about-hero, .photos-hero):not(.page-entrance-done) .about-hero-photos img,
+  body:has(.about-hero, .photos-hero):not(.page-entrance-done) .photos-column {
+    opacity: 0;
+  }
+}
+
 .case-hero-image-wrap img {
   width: 100%;
   background: var(--color-base);
@@ -1021,6 +1032,164 @@ body.menu-open .menu-icon-btn {
 
 .about-bio-text p:last-child {
   margin-bottom: 0;
+}
+
+/* Photos page */
+
+/* Same fold as About: the text ends 40px above where About's photo row starts
+   (five 3:4 images sitting 60px off the bottom of the screen). */
+.photos-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: max(360px, calc(100vh - var(--space-md) - (100vw - 2 * var(--space-xl) - 64px) / 5 * 4 / 3));
+  padding: 0 var(--space-xl) var(--space-sm);
+}
+
+.photos-hero-text {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  column-gap: 16px;
+}
+
+.photos-hero-text h3 {
+  grid-column: 1 / 5;
+  margin: 0;
+}
+
+/* Five independent columns, so photos stack 16px apart whatever their shape. */
+.photos-columns {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 0 var(--space-xl);
+}
+
+.photos-column {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.photos-column img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .photos-hero {
+    min-height: 70vh;
+    padding-left: var(--space-xs);
+    padding-right: var(--space-xs);
+  }
+
+  .photos-hero-text h3 {
+    grid-column: 1 / -1;
+  }
+
+  .photos-columns {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0 var(--space-xs);
+  }
+
+  .photos-column {
+    flex: none;
+  }
+}
+
+/* Photo lightbox (built by main.js) */
+
+.photos-column img {
+  cursor: zoom-in;
+}
+
+.photos-column img:focus-visible {
+  outline: 2px solid #FFC72C;
+  outline-offset: 2px;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #29241F;
+  color: #FDFBF7;
+  outline: none;
+}
+
+.lightbox-photo {
+  position: absolute;
+  top: var(--space-lg);
+  left: calc(var(--space-lg) + var(--space-xs));
+  width: calc(100% - 2 * (var(--space-lg) + var(--space-xs)));
+  height: calc(100% - 2 * var(--space-lg));
+  object-fit: contain;
+}
+
+.lightbox-btn {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.lightbox-btn:hover {
+  color: #FFC72C;
+}
+
+.lightbox-btn:focus-visible {
+  outline: 2px solid #FFC72C;
+}
+
+.lightbox-close {
+  top: var(--space-xs);
+  right: var(--space-xs);
+}
+
+.lightbox-prev,
+.lightbox-next {
+  top: calc(50% - 24px);
+}
+
+.lightbox-prev {
+  left: var(--space-xs);
+}
+
+.lightbox-next {
+  right: var(--space-xs);
+}
+
+@media (max-width: 600px) {
+  /* arrows move under the photo so it can use the full width */
+  .lightbox-photo {
+    left: 12px;
+    width: calc(100% - 24px);
+    height: calc(100% - 2 * var(--space-lg) - var(--space-xs));
+  }
+
+  .lightbox-prev,
+  .lightbox-next {
+    top: auto;
+    bottom: var(--space-xs);
+  }
 }
 
 /* Footer */

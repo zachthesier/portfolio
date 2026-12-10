@@ -196,35 +196,14 @@ if (caseHeader && caseHeaderInner && heroImageWrap && heroImage) {
   requestAnimationFrame(updateScrollEffects);
 
   // Entrance: starts from a blank page (the CSS hides the pieces until
-  // case-entrance-done is set). Same fade as the home page heading, with the right-hand
-  // text a beat behind the left, then the hero image rising up from below the
-  // fold. The image animates on its wrapper because the img's own transform is
-  // driven by the scroll effects above.
-  const ENTRANCE_DURATION = 900; // matches the home page's ENTRANCE_DISSOLVE_DURATION
-  const ENTRANCE_EASING = "ease-out";
-  const ENTRANCE_START_DELAY = 1000; // blank-page pause before anything appears
-  const RIGHT_TEXT_DELAY = ENTRANCE_START_DELAY + 150;
-  const HERO_IMAGE_DELAY = ENTRANCE_START_DELAY + 300;
-  const skipEntrance =
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.scrollY > 0;
-
-  if (!skipEntrance) {
-    const fadeIn = (el, delay) =>
-      el?.animate([{ opacity: 0 }, { opacity: 1 }], {
-        duration: ENTRANCE_DURATION,
-        easing: ENTRANCE_EASING,
-        delay,
-        fill: "backwards",
-      });
-
-    fadeIn(document.querySelector(".site-nav"), ENTRANCE_START_DELAY);
-    fadeIn(caseHeaderInner.querySelector(".case-header-eyebrow"), ENTRANCE_START_DELAY);
-    fadeIn(caseHeaderInner.querySelector(".case-header-content"), RIGHT_TEXT_DELAY);
-    heroImageWrap.animate(
-      [{ transform: "translateY(100vh)" }, { transform: "translateY(0)" }],
-      { duration: ENTRANCE_DURATION, easing: ENTRANCE_EASING, delay: HERO_IMAGE_DELAY, fill: "backwards" }
-    );
-  }
+  // case-entrance-done is set), with the right-hand text a beat behind the left,
+  // then the hero image rising up from below the fold. The image animates on its
+  // wrapper because the img's own transform is driven by the scroll effects above.
+  playEntrance({
+    first: [document.querySelector(".site-nav"), caseHeaderInner.querySelector(".case-header-eyebrow")],
+    second: caseHeaderInner.querySelector(".case-header-content"),
+    rising: heroImageWrap,
+  });
 
   document.body.classList.add("case-entrance-done");
 }
@@ -694,4 +673,165 @@ if (homeIntroText && firstHomeCard) {
   };
 
   requestAnimationFrame(updateHomeIntroWipe);
+}
+
+const photoColumns = document.querySelector(".photos-columns");
+
+if (photoColumns) {
+  const columns = [...photoColumns.querySelectorAll(".photos-column")].map((column) => [
+    ...column.querySelectorAll("img"),
+  ]);
+
+  const icon = (path) =>
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
+
+  const lightbox = document.createElement("dialog");
+  lightbox.className = "lightbox";
+  lightbox.setAttribute("aria-label", "Photo viewer");
+  lightbox.tabIndex = -1;
+  lightbox.innerHTML = `
+    <img class="lightbox-photo" alt="" />
+    <button type="button" class="lightbox-btn lightbox-close" aria-label="Close">${icon("M18 6L6 18M6 6l12 12")}</button>
+    <button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous photo">${icon("M15 5l-7 7 7 7")}</button>
+    <button type="button" class="lightbox-btn lightbox-next" aria-label="Next photo">${icon("M9 5l7 7-7 7")}</button>
+  `;
+  document.body.appendChild(lightbox);
+
+  const photo = lightbox.querySelector(".lightbox-photo");
+  let order = [];
+  let current = 0;
+
+  // Side-by-side columns read left to right, row by row; stacked (phones) read top to bottom.
+  const readingOrder = () => {
+    const sideBySide = columns.length > 1 && columns[0][0].offsetLeft !== columns[1][0].offsetLeft;
+    if (!sideBySide) return columns.flat();
+    const rows = Math.max(...columns.map((column) => column.length));
+    return Array.from({ length: rows }, (_, row) => columns.map((column) => column[row]))
+      .flat()
+      .filter(Boolean);
+  };
+
+  const wrap = (index) => (index + order.length) % order.length;
+
+  const show = (index) => {
+    current = wrap(index);
+    const thumb = order[current];
+    const full = new Image();
+
+    // Show the copy already on the page at once, then swap in the large one.
+    photo.src = thumb.currentSrc || thumb.src;
+    photo.alt = thumb.alt;
+    full.onload = () => {
+      if (order[current] === thumb) photo.src = full.src;
+    };
+    full.src = thumb.dataset.full;
+
+    [current - 1, current + 1].forEach((i) => {
+      new Image().src = order[wrap(i)].dataset.full;
+    });
+  };
+
+  const open = (thumb) => {
+    order = readingOrder();
+    show(order.indexOf(thumb));
+    lightbox.showModal();
+    // Focus the viewer itself, so no button looks selected until you Tab to it.
+    lightbox.focus();
+    document.body.style.overflow = "hidden";
+    lenisInstance?.stop();
+  };
+
+  lightbox.addEventListener("close", () => {
+    document.body.style.overflow = "";
+    lenisInstance?.start();
+  });
+
+  columns.flat().forEach((img) => {
+    img.tabIndex = 0;
+    img.setAttribute("role", "button");
+    img.addEventListener("click", () => open(img));
+    img.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        open(img);
+      }
+    });
+  });
+
+  lightbox.querySelector(".lightbox-close").addEventListener("click", () => lightbox.close());
+  const step = (direction) => (event) => {
+    show(current + direction);
+    // A mouse click shouldn't leave the arrow looking selected; keyboard use keeps focus.
+    if (event.detail > 0) lightbox.focus();
+  };
+  lightbox.querySelector(".lightbox-prev").addEventListener("click", step(-1));
+  lightbox.querySelector(".lightbox-next").addEventListener("click", step(1));
+
+  // Clicking the empty space around the photo closes it.
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) {
+      lightbox.close();
+      return;
+    }
+    if (event.target !== photo || !photo.naturalWidth) return;
+    const box = photo.getBoundingClientRect();
+    const scale = Math.min(box.width / photo.naturalWidth, box.height / photo.naturalHeight);
+    const insideX = Math.abs(event.clientX - (box.left + box.width / 2)) <= (photo.naturalWidth * scale) / 2;
+    const insideY = Math.abs(event.clientY - (box.top + box.height / 2)) <= (photo.naturalHeight * scale) / 2;
+    if (!insideX || !insideY) lightbox.close();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (!lightbox.open) return;
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      show(current - 1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      show(current + 1);
+    }
+  });
+}
+
+// About and Photos: nav, then the intro text (as on the case studies), then the
+// photos dissolve in from left to right: one photo at a time on About, one whole
+// column at a time on Photos.
+const introText = document.querySelector(".about-hero-text, .photos-hero-text");
+const introPhotos = [...document.querySelectorAll(".about-hero-photos img, .photos-column")];
+
+if (introText && introPhotos.length) {
+  playEntrance({
+    first: [document.querySelector(".site-nav")],
+    second: introText,
+    ripple: introPhotos,
+  });
+  document.body.classList.add("page-entrance-done");
+}
+
+// Shared page-load animation: `first` fades in, `second` follows a beat later
+// (same fade as the home page), then either `rising` slides up from below the
+// screen or each element in `ripple` dissolves in just after the one before.
+function playEntrance({ first, second, rising, ripple = [] }) {
+  const DURATION = 900; // matches the home page's ENTRANCE_DISSOLVE_DURATION
+  const EASING = "ease-out";
+  const START_DELAY = 1000; // blank-page pause before anything appears
+  const RIPPLE_DURATION = 600;
+  const RIPPLE_STEP = 90; // gap between one fade starting and the next
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.scrollY > 0) return;
+
+  const play = (el, keyframes, delay) =>
+    el?.animate(keyframes, { duration: DURATION, easing: EASING, delay, fill: "backwards" });
+  const fade = [{ opacity: 0 }, { opacity: 1 }];
+
+  first.forEach((el) => play(el, fade, START_DELAY));
+  play(second, fade, START_DELAY + 150);
+  play(rising, [{ transform: "translateY(100vh)" }, { transform: "translateY(0)" }], START_DELAY + 300);
+  ripple.forEach((el, index) => {
+    el.animate(fade, {
+      duration: RIPPLE_DURATION,
+      easing: EASING,
+      delay: START_DELAY + 300 + index * RIPPLE_STEP,
+      fill: "backwards",
+    });
+  });
 }
