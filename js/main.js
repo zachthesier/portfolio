@@ -321,19 +321,19 @@ const PROJECTS = [
     title: "Vivint",
     image: "images/projects/covers/vivint.png",
     href: "projects/vivint.html",
-    tagline: "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+    tagline: "Helped establish an eCommerce sales channel, growing traffic to the shop by 109%",
   },
   {
     title: "Seed",
     image: "images/projects/covers/seed.png",
     href: "projects/seed.html",
-    tagline: "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+    tagline: "Designed a dashboard and digital impact report that help reps update investors faster",
   },
   {
     title: "Meta",
     image: "images/projects/covers/meta.png",
-    href: null,
-    tagline: "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+    href: "projects/meta.html",
+    tagline: "Designed automatic resets for ad spending limits, projected to free up $20-30M in gross revenue",
   },
   {
     title: "Square",
@@ -605,7 +605,9 @@ if (introTextArc && hoverTextArc && isDesktopArcLayout) {
       const project = PROJECTS.find((p) => p.title === img.alt);
 
       clearPendingCrossfade();
-      introTextArc.style.opacity = "0";
+      // A class rather than an inline opacity: the page-load entrance sets inline
+      // opacity on a timer, which would otherwise bring the heading back mid-hover.
+      introTextArc.classList.add("is-covered");
       hoverTextArc.style.opacity = "0";
       crossfadeTimeoutId = setTimeout(() => {
         if (project) {
@@ -622,7 +624,7 @@ if (introTextArc && hoverTextArc && isDesktopArcLayout) {
       clearPendingCrossfade();
       hoverTextArc.style.opacity = "0";
       crossfadeTimeoutId = setTimeout(() => {
-        introTextArc.style.opacity = "1";
+        introTextArc.classList.remove("is-covered");
       }, CROSSFADE_DELAY);
     }
   });

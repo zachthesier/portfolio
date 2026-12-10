@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meta: Account Spending Limit — Zach Thesier</title>
+  <link rel="stylesheet" href="../css/styles.css?v=91" />
+</head>
+<body>
+  <div class="page-content">
+  <header class="site-nav">
+    <a class="site-logo" href="../work.html">Zach Thesier</a>
+    <button class="menu-icon-btn" type="button" aria-label="Open menu" aria-expanded="false">
+      <svg class="icon-menu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></svg>
+      <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </header>
+
+  <div class="site-menu-overlay">
+    <nav class="site-menu-nav">
+      <a href="../work.html">Work</a>
+      <a href="../about.html" class="site-menu-link-about">About</a>
+      <a href="../photos.html" class="site-menu-link-photos">Photos</a>
+    </nav>
+    <div class="site-menu-about-preview" aria-hidden="true">
+      <div class="site-menu-about-text">
+        <p>Bringing visual craft to technical problems. I specialize in complex problem spaces and design systems that scale. My work tends to involve products with dense data and users who always have somewhere to be.</p>
+        <p>In my free time I&rsquo;m watching baseball, throwing pottery, or running/climbing/camping/taking photos somewhere in Utah.</p>
+      </div>
+      <p class="site-menu-about-eyebrow">Experience</p>
+      <div class="site-menu-about-role">
+        <span>Tekmetric | Senior Product Designer</span>
+        <span>2026 - Current</span>
+      </div>
+      <div class="site-menu-about-role">
+        <span>ReliaQuest | Senior Product Designer</span>
+        <span>2024 - 2026</span>
+      </div>
+      <div class="site-menu-about-role">
+        <span>Underbelly | Product Designer</span>
+        <span>2021 - 2024</span>
+      </div>
+    </div>
+    <div class="site-menu-photo-stack" aria-hidden="true">
+      <div class="site-menu-photo"><img src="../images/photos/switzerland.png" alt="" /></div>
+      <div class="site-menu-photo"><img src="../images/photos/amsterdam.png" alt="" /></div>
+      <div class="site-menu-photo"><img src="../images/photos/israel.png" alt="" /></div>
+      <div class="site-menu-photo"><img src="../images/photos/wyoming-barn.png" alt="" /></div>
+      <div class="site-menu-photo"><img src="../images/photos/wyoming-tetons.png" alt="" /></div>
+    </div>
+  </div>
+
+  <div class="case-header">
+    <div class="case-header-inner">
+      <p class="case-header-eyebrow">Meta: Account Spending Limit</p>
+      <div class="case-header-content">
+        <h3>Giving advertisers more control over their spend with automatic resets</h3>
+        <p class="case-header-description">Account Spending Limits caps what a business spends across its ad campaigns, but advertisers had to reset it by hand or their ads stayed paused. I worked with Meta&rsquo;s FinTech team to add a monthly auto reset, with the option to prorate the first month.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-hero-image-wrap">
+    <img src="../images/projects/covers/meta.png" alt="Two Meta Payment Settings screens, each with the Account spending limit dialog open: one set to reset manually and one set to reset monthly" />
+  </div>
+
+  <section class="text-block">
+    <h2>Overview</h2>
+    <p>Businesses rely on Meta&rsquo;s ad platform for traffic and awareness. Meta has many features to help these business owners manage their advertisements, including Account Spending Limits or ASL. ASL acts as a limit on all ad campaigns. Set a $5,000.00 limit? Your ads will stop running once you hit that amount of spend. Helpful for businesses trying to stay within an allocated budget. The feature was bare bones, with much to be desired from advertisers. Research showed that ASL was a barrier of satisfaction for 9% of larger advertisers on Meta&rsquo;s Ad Manager. In 2023, I worked with Meta&rsquo;s FinTech team to add functionality to ASL, including a long-requested auto reset.</p>
+  </section>
+
+  <section class="image-block-natural">
+    <img src="../images/projects/meta/seller-questions.png" alt="The original Account spending limit dialog, beside three advertiser questions asking whether the limit can be monthly and whether they can get automated notifications" />
+  </section>
+
+  <section class="text-block">
+    <h2>In Person Kick-off</h2>
+    <p>We started the project with a discovery and knowledge transfer session at Meta&rsquo;s office in Seattle. Although Meta had a good idea of what they wanted to add to ASL, I was able to look at it from a fresh perspective to develop ideas that could be implemented in phase two.</p>
+  </section>
+
+  <section class="image-block-full-natural">
+    <img src="../images/projects/meta/workshop-photos.png" alt="Photos from the kick-off in Seattle: the team working through goals and prompts on a whiteboard in a meeting room" />
+  </section>
+
+  <section class="text-block">
+    <p>The stand-out feature we wanted to add was auto resets. Before, advertisers would have to keep track of their ASL and reset it manually to prevent their ads from being paused indefinitely. If their ads were paused and they didn&rsquo;t realize it, leads would shrink and cause panic for the advertiser. We called the money blocked without the advertiser being aware unintentional blocked spend. Allowing advertisers to have their ASL reset automatically would create a much more useful and hands off tool, prevent confusion when ads are blocked, and free up a projected $20-30M in gross revenue.</p>
+    <p>We now knew we wanted to give advertisers the ability to reset their limit automatically, but we needed to determine the frequency we would allow. After talking with engineering, we decided we would only have one reset timeframe available for MVP to fit the timeline we were looking at. Next, we needed to determine what the time frame would be. I worked with data science to pull numbers for how many times a month advertisers reset their ASL and on which day. The data showed a clear preference for resetting once a month on the first.</p>
+  </section>
+
+  <section class="image-block-natural">
+    <img src="../images/projects/meta/spending-limit-flow.png" alt="Mobile user flow for setting an account spending limit, from choosing a reset schedule through to the updated Payment Settings screen" />
+  </section>
+
+  <section class="text-block">
+    <p>Diving into designs and fleshing out the user flows, I quickly realized a common use case that would complicate monthly ASL. If a user sets a $5,000 limit, all their ad spend will count towards that limit until it resets at the end of the month. This works if a user creates the limit on the first of the month, but what if they create it on the 15th? Or what about the 25th? The intention is that the limit would be for one whole month, but would that $5,000 limit still be useful if it&rsquo;s only covering half the month?</p>
+    <p>I brainstormed many ideas and worked cross-collaboratively with everyone on the team - designers, engineers, PMs, and content designers - to craft a solution that would be helpful to the user. Since money is a personal subject, we wanted the advertiser to have the choice over how their limit would be implemented in the first month.</p>
+  </section>
+
+  <section class="image-block-natural">
+    <img src="../images/projects/meta/spending-limit-desktop.png" alt="Desktop Account spending limit dialog with a monthly reset and an adjusted amount for the rest of May" />
+  </section>
+
+  <section class="text-block">
+    <p>The solution was to give advertisers the option to prorate their limit in the first month. If they chose not to, their full limit would apply to the remaining days in the month, perfect if the user created the limit at the beginning of the month. If they choose to prorate, they can set a new limit for the remainder of that month. This can be whatever they want, but we autofill a suggestion of the mathematical prorated amount - (The limit / 30) * days remaining in the month.</p>
+  </section>
+
+  <section class="video-block">
+    <div class="video-block-frame" style="--video-ratio: 16 / 9">
+      <iframe src="https://player.vimeo.com/video/872637152?autoplay=1&amp;muted=1&amp;loop=1&amp;background=1&amp;h=5b8353601c&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" allow="autoplay; fullscreen; picture-in-picture" loading="lazy" title="Account spending limit prorating video"></iframe>
+    </div>
+  </section>
+
+  <section class="text-block">
+    <h2>Outcomes</h2>
+    <p>Sticking around for just long enough to see a product through engineering is just a way of life for augmented work. Since I become an expert on a feature during my short stint with a company, I like to leave behind additional ideas as a jumping-off point for the designers tasked with phase two. With Meta, I had time to explore several additional features that would help advertisers have even more control of their money, including adding a weekly schedule, the ability to pause ASL, dedicated limits to holiday ad spend, and a simpler version of the monthly prorate.</p>
+  </section>
+
+  <section class="image-block-full">
+    <img src="../images/projects/meta/spending-limit-states.png" alt="Tilted grid of Account spending limit dialog states explored for a later phase" />
+  </section>
+
+  <section class="quote-block">
+    <blockquote class="quote-block-text">&ldquo;I had a great opportunity to work with Zach during his time at Meta. It was an incredible experience where he mapped a complex to end user flow, solved unique design challenges related to high-volume payments and brought this all together in a great feature flow.<br /><br />His attention to detail, high-level strategy and precise execution on our work building a highly impactful feature was second to none. It would be great to work with Zach again, and I highly recommend him for solving any design challenge or people problem in any product surface or industry.&rdquo;</blockquote>
+    <div class="quote-block-author">
+      <p class="quote-block-name">Paul Curran</p>
+      <p class="quote-block-title">UX Content Designer</p>
+    </div>
+  </section>
+  </div>
+
+  <footer class="site-footer">
+    <h2>You have<br />reached the end.</h2>
+    <nav class="site-footer-nav">
+      <a href="../work.html">Work</a>
+      <a href="../about.html">About</a>
+      <a href="../photos.html">Photos</a>
+    </nav>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+  <script src="../js/main.js?v=96"></script>
+</body>
+</html>

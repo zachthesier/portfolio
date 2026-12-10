@@ -416,6 +416,11 @@ body.menu-open .menu-icon-btn {
   transition: opacity 0.3s ease-in-out;
 }
 
+/* Hidden while a project description is showing. */
+.home-intro-text-arc.is-covered {
+  opacity: 0 !important;
+}
+
 .home-intro-text-arc h2 {
   margin: 0;
   color: var(--color-text-primary);
